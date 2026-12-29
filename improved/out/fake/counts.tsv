@@ -1,0 +1,12 @@
+step	count
+turn_rows	91018
+response_rows	122558
+initial_queries_in_window	48720
+dual_product_users	796
+users_sampled	796
+computer_queries_with_do_tool	2433
+search_queries_kept	33302
+matched_pairs_pool	1473
+pairs_sampled	1473
+pairs_dropped_missing_response	0
+turns_with_negative_time	0

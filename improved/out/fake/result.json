@@ -1,0 +1,16 @@
+{
+ "computer_mean_sec": 1292.6921710794297,
+ "computer_mean_turns": 3.1758316361167687,
+ "computer_median_sec": 398.376,
+ "computer_share_over_cap": 0.058384249830278345,
+ "diag_mean_of_pair_ratios": 122.65715650228516,
+ "embedder": "standin",
+ "median_ratio": 27.13548123424835,
+ "pairs": 1473,
+ "per_query_ratio": 38.29073730097062,
+ "ratio_of_means": 66.63841856173384,
+ "search_mean_sec": 19.398602172437204,
+ "search_mean_turns": 1.824847250509165,
+ "search_median_sec": 14.681,
+ "settings_changed": {}
+}

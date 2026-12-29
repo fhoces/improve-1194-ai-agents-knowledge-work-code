@@ -1,0 +1,21 @@
+switch	default	other readings	place in the paper	why the default
+WINDOW_START, WINDOW_END	2026-02-27 to 2026-05-27, UTC, both days included	another time zone	Section 6.1, p.15	time zone not stated; inclusive reading of "between"
+N_USERS, SEED_USERS	100000, seed 0	any seed	Section 4 p.12; Section 6.1 p.15	size printed; the draw cannot be reproduced
+MAX_SEARCH_QUERIES	100 most recent Search initial queries in the window	none	Section 4 p.12; Section 6.1 p.16	printed
+DO_TOOLS	browser_action, code_execution, file_write, drive_upload, connector_call, api_call	the real tool names of the product	Section 4 p.12; Section 6.1 p.15	the paper names categories, not tool names
+DO_TOOL_SCOPE	initial_turn	session	Section 6.1 p.15 ("initial queries that invoked") against Section 4 p.12 ("the Computer session to invoke")	the method section of the result states it of the query
+SIM_THRESHOLD	strictly above 0.99	at or above	Section 4 p.12, footnote 2; Section 6.1 p.16	printed ">"
+embedder	stand-in of ours (character 3-grams, no model)	the authors' embedding model, unnamed	Section 4 p.12; Section 6.1 p.16	the model is not named; no paid model may be called
+MATCH_ORDER	global_desc: all pairs of a user by similarity, highest first	computer_first: each Computer query in time order takes its best unused Search query	Section 4 p.12	"one-to-one greedy matching" usually means the global order
+tie rule	earliest Computer query, then earliest Search query	any other order	not stated	a fixed, reproducible rule
+N_PAIRS, SEED_PAIRS	10000 pairs without replacement, seed 0	any seed	Section 4 p.12	size printed
+COMPUTER_CAP_SECONDS	10800 per session, after summing turns	per turn	Section 6.2 p.16, footnote 5; Figure 4 caption p.17	printed "per session"
+SEARCH_CAP_SECONDS	none	3 hours	Section 6.2 p.16	the cap is stated for Computer only
+Computer turn time	user submission to the end of the last LLM response of the turn	server receipt as start	Section 6.2 p.16, footnote 4	printed
+Search turn time	server receipt to last token	user submission as start	Section 6.2 p.16; Figure 4 caption	printed
+SEARCH_START_FALLBACK	True: a blank receipt falls back to submission time	drop the pair	not stated	keeps the pair; differs by a fraction of a second
+MISSING_RESPONSE	zero: a turn with no response adds 0 seconds	drop_session	not stated	a stopped turn did no machine work after the stop
+turns counted	all turns of the session, also after the window	turns inside the window only	not stated	the session is the unit (Section 6, p.15)
+DOMAIN_SIDE	label of the Computer initial query	label of the Search initial query	Section 6.1 p.16	the two queries are near-identical
+PER_QUERY_RULE	ratio_of_means: (mean time / mean turns) per product	mean of per-session time per turn	Section 6.2 p.16	5.3 and 2.8 turn 48x into about 25x under this reading
+main ratio	ratio of the two means over pairs, unrounded	mean of pair ratios	Section 6.2 p.16, footnote 6	"Averaging across matched pairs" then a ratio

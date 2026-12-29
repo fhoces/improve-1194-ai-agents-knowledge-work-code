@@ -1,0 +1,81 @@
+Frozen note, study 1194: "How AI agents reshape knowledge work: Autonomy, efficiency, and scope" (Yang, Zyskowski, Yonack, Ma, 2026)
+Written before any code was run. Clock (from `date`): Tue Dec 29 03:42:40 PST 2026
+
+VERSION READ
+arXiv 2606.07489 version 2 (11 June 2026). PDF sha256 de9641564e7a464c878d7ac4fcc447affd877b79cf8c4a834023d48c75148b04.
+
+ROUTE
+Route 3: the session records are Perplexity's own and not public; the method is described step by step (Section 4 p.12, Section 6.1 p.15-16,
+Section 6.2 p.16 with footnotes 4 to 6, Figure 4 caption p.17). Our code, written from the paper, tested on made-up files only.
+Expected level: 4, mark "our code, never run on the authors' data". No number of the paper can be matched (no data).
+
+MAIN NUMBER AND ITS PLACE
+Section 6.2, p.16 (also abstract p.1): averaged over the matched pairs, a Computer session runs 26 minutes of wall-clock execution against 33
+seconds for Search, a ratio of 48 [the paper's sentence is paraphrased in this public copy] (ratio from unrounded values, footnote 6).
+Side numbers of the same paragraph: 5.3 vs 2.8 queries per session, per-query runtime gap 25x; medians 9 min vs 14 s (40x), p.16 and Figure 4.
+Figure 5 (p.18): ratio by domain (Local 75x ... Science 26x).
+Match rule (frozen in the census project's words, for the record; it cannot be applied here): within 4 percent in levels and the same direction; AND, when the
+number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both together.
+
+INPUTS
+None public. The code expects two record files in one folder, as the paper describes the records (the paper prints no column names; the names are ours):
+ turns.csv     one row per turn (query): user_id, product (computer|search), session_id, turn_index (1 = initial query), query_text,
+               submitted_at (user submission, UTC ISO), received_at (server receipt, UTC ISO; may be blank for Computer), tools (semicolon list of
+               tool names called in the turn; blank when none), domain (label of the initial query; blank on later turns)
+ responses.csv one row per LLM response of a turn: session_id, turn_index, response_index, response_end_at (UTC ISO). Computer turns have one
+               or more responses (agent steps); Search turns have one (last token). A turn may have no response row (stopped or failed).
+Made-up files are made by test/make_fake.py with no number of the paper in them other than design sizes (100 recent Search queries, the
+3-hour cap is a rule not a target, sample sizes 100,000 users and 10,000 pairs as switches, scaled down for the test).
+
+STEPS (paper order)
+ 1. Window: initial queries (turn_index 1) submitted 2026-02-27 to 2026-05-27, both days included (Section 6.1).
+ 2. Dual-product users: at least one Computer initial query and at least one Search initial query in the window. Sample 100,000 of them at random
+    (all if fewer) (Section 4 p.12, 6.1 p.15).
+ 3. Computer side: initial queries whose turn invoked at least one "do" tool (Section 6.1: "initial queries that invoked at least one execution
+    ('do') tool"). The do-tool list is a switch (examples in the paper: browser actions, code execution, file writes, drive uploads, external
+    connector/API calls); search and fetch tools are not "do".
+ 4. Search side: up to the 100 most recent Search initial queries of the user in the window (Section 4, 6.1).
+ 5. Embed each query; cosine similarity of every Computer-Search pair within the user. The embedding model is not named: it sits behind one
+    argument (--embedder). No model is called here. The stand-in for tests: text lowercased, punctuation dropped, whitespace collapsed, then
+    character 3-gram count vectors, cosine. It needs no model.
+ 6. One-to-one greedy matching within user: all Computer-Search pairs sorted by similarity, highest first; a pair is kept when neither query
+    is used yet. Keep pairs with similarity strictly > 0.99 (Section 4 p.12 and footnote 2).
+ 7. From the pool of matched pairs, sample 10,000 pairs at random without replacement (all if fewer); several pairs per user allowed.
+ 8. Session time. Computer: for each turn, last response end minus user submission time; sum over all turns of the session; cap at 3 hours per
+    session (Section 6.2, footnotes 4, 5). Search: for each turn, last token (last response end) minus server receipt; sum over turns; no cap.
+ 9. Main number: mean of Computer session times over the sampled pairs, mean of Search session times, ratio of the two unrounded means.
+    Side: mean turns per session for each product, per-query gap = (mean time C / mean turns C) / (mean time S / mean turns S); medians and their
+    ratio; ratio of means by domain of the Computer initial query.
+
+CHOICES THE PAPER LEAVES OPEN (option chosen first, and why; each is a switch in code/settings.py)
+ A. DO_TOOL_SCOPE = "initial_turn" (Section 6.1 says initial queries that invoked a do tool; Section 4 p.12 says "the Computer session").
+    Other: "session". Diagnostic only.
+ B. DO_TOOLS = our list of tool names (the paper names categories, not tool names).
+ C. MATCH_ORDER = "global_desc" (greedy over all pairs by similarity); other "computer_first" (each Computer query, in time order, takes its best
+    unused Search query). The paper describes one-to-one greedy matching that keeps, for each Computer query, its best-ranked Search
+    neighbour [paraphrased in this public copy].
+ D. Ties in similarity: broken by Computer submission time, then Search submission time (earliest first). Not stated.
+ E. Threshold strictly greater than 0.99 (printed ">").
+ F. Turn with no response row: contributes 0 seconds (MISSING_RESPONSE = "zero"); other "drop_session". Not stated.
+ G. Computer turn start: submitted_at (paper: "user's submission timestamp"); Search turn start: received_at (paper: "query receipt");
+    when received_at is blank on a Search turn, fall back to submitted_at (SEARCH_START_FALLBACK = True). Not stated.
+ H. Window in UTC, both end days included. Time zone not stated.
+ I. Turns counted in a session: all turns of the session, also those after the window. Not stated.
+ J. Seeds for the two random draws: 0 (the paper's draws cannot be reproduced).
+ K. Domain of a pair: the domain label of the Computer initial query (Section 6.1: "labeled by the primary domain of the initial query").
+    The label itself comes from an unnamed classifier in the paper; our code reads it from the records.
+ L. Per-query gap: ratio of (mean session time / mean turns per session) across the two products (5.3 and 2.8 make 48x into about 25x, which is
+    this reading). Other reading (mean of per-session time per turn) as a diagnostic.
+
+TESTS THAT MUST FAIL (planted errors run against the generator's answer key, which code/ never reads)
+ - no do-tool filter (wrong filter)                      -> matched pairs differ from the key
+ - first response end instead of last (wrong aggregation) -> session times differ from the key
+ - cap per turn instead of per session (wrong aggregation) -> session times differ
+ - responses joined on turn_index only, not session_id (wrong merge key) -> session times differ
+ - no limit of 100 recent Search queries (wrong filter)  -> matched pairs differ
+ - threshold >= 0.95 instead of > 0.99 (wrong filter)     -> matched pairs differ
+ - mean of per-pair ratios instead of ratio of means (wrong aggregation) -> main ratio differs from the key's
+
+WHAT I HAD SEEN OF THE RESULT
+The paper's printed numbers only (26 min, 33 s, 48x, 5.3, 2.8, 25x, medians 9 min and 14 s, Figure 5 ratios). No run exists. The made-up data
+will be drawn from distributions of my own choosing, not tuned to these numbers.

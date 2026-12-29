@@ -1,0 +1,4 @@
+file	public address	date	sha256	note
+2606.07489v2.pdf (read only, not used by the code)	https://arxiv.org/pdf/2606.07489v2	2026-12-24	de9641564e7a464c878d7ac4fcc447affd877b79cf8c4a834023d48c75148b04	the census copy of the paper; method read from it
+turns.csv, responses.csv (real)	not public (Perplexity records)	-	-	never obtained
+fake/turns.csv, fake/responses.csv	made up by test/make_fake.py --seed 1	2026-12-29	838a2d8c66aae4853c656090af870501edc2ca2408fe2ba94beae225994fb00b / 5a47db1cf6da702320cb8a9b59753805a92a8ee58eedd4fd0e02159e15d604dc	made-up records, not data

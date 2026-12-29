@@ -1,0 +1,24 @@
+result	check	detail
+PASSED	unit: greedy one-to-one, global order	[(0, 1, 0.999), (1, 0, 0.999)]
+PASSED	unit: similarity of exactly 0.99 is not kept (> 0.99)	
+PASSED	unit: switch MATCH_ORDER changes the pairs on a built case	global [(0, 1), (1, 0)], computer_first [(0, 0)]
+PASSED	unit: stand-in similarity, formatting vs one word	1.000000, 0.950820
+PASSED	unit: window keeps 27 Feb and 27 May, drops 26 Feb and 28 May	
+PASSED	chain agrees with the answer key (pairs, seconds, turns, ratio)	ratio ours 66.638419 vs key 66.638440; pairs 1473; 
+PASSED	Computer seconds capped at 3 hours	pairs above cap before capping: 86
+PASSED	sample of 500 pairs: 500 distinct pairs, all in key, several per user possible	500 pairs, max per user 4
+PASSED	sample of 200 users: 200 users drawn, pairs only from them, all in key	users 200, users with pairs 175
+PASSED	planted error must fail: wrong filter: no do-tool filter	pairs: 386 not in key, 0 of key missing
+PASSED	planted error must fail: wrong aggregation: first response ends the turn	c seconds: 1379 sessions differ from key (max 9393.627 s); ratio 34.078122 vs key 66.638440
+PASSED	planted error must fail: wrong aggregation: cap each turn, not the session	c seconds: 74 sessions differ from key (max 39227.856 s); ratio 82.973280 vs key 66.638440
+PASSED	planted error must fail: wrong merge key: responses joined on turn number only	c seconds: 1387 sessions differ from key (max 10798.113 s); s seconds: 1473 sessions differ from key (max 77552717.435 s); ratio 0.001414 vs key 66.638440
+PASSED	planted error must fail: wrong filter: no limit of 100 recent Search queries	pairs: 14 not in key, 0 of key missing
+PASSED	planted error must fail: wrong filter: similarity threshold 0.95	pairs: 136 not in key, 0 of key missing
+PASSED	planted error must fail: wrong filter: last day of the window left out	pairs: 0 not in key, 34 of key missing
+PASSED	planted error must fail: wrong aggregation: mean of pair ratios for the main ratio	ratio 122.657157 vs key 66.638440
+DIAGNOSTIC	DO_TOOL_SCOPE=session	pairs 1681, ratio 69.4300; against key: pairs: 208 not in key, 0 of key missing
+DIAGNOSTIC	MATCH_ORDER=computer_first	pairs 1473, ratio 66.6384; against key: same
+DIAGNOSTIC	MISSING_RESPONSE=drop_session	pairs 1366, ratio 64.8035; against key: pairs: 0 not in key, 107 of key missing
+PASSED	clean copy (mktemp -d): generator and run_all.py again	made-up files, answer key, result.json, counts.tsv, by_domain.tsv byte-identical
+PASSED	--embedder module:function hook (similarity:standin_vectors)	same ratio as the default stand-in
+PASSED	missing input stops clearly	"STOP: input file missing: turns.csv"

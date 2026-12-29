@@ -1,0 +1,6 @@
+__pycache__/
+*.pdf
+*.zip
+improved/inputs/fake/
+improved/test/key/
+improved/inputs/*.csv
