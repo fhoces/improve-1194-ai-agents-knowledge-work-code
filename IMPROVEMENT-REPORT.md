@@ -5,14 +5,14 @@
 | Study | How AI agents reshape knowledge work: Autonomy, efficiency, and scope |
 | Authors | Jeremy Yang, Kate Zyskowski, Noah Yonack, Jerry Ma, 2026 |
 | Version used | arXiv 2606.07489 version 2 (11 June 2026), https://arxiv.org/abs/2606.07489 |
-| Census score before | 3 of 7: method described in detail: how sessions were matched and timed is stated step by step; no code or data published |
-| Census score after | 4 of 7: code written from the paper for the chain from session records to the matched comparison of machine time, tested on made-up records; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail: how sessions were matched and timed is stated step by step; no code or data published |
+| Census score after | 3 of 6: code written from the paper for the chain from session records to the matched comparison of machine time, tested on made-up records; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.70 dollars at API list prices: 2.14 for the searches, the code and its checks and 2.56 for the second check and this repository |
 
 ## 1. Summary
-The main output of the study (on matched tasks, the agent product Computer runs 26 minutes of machine work a session against 33 seconds for Search, 48 times as long) rests on the company's private records of use, and no code was published. This improvement adds code, written from the paper, for every step from the session records to that comparison: the window, the dual-product users, the "do" tool filter, the 100 most recent Search queries, the similarity of queries, the one-to-one greedy matching above 0.99, the sample of pairs, the timing of sessions with the three-hour cap, and the means and their ratio. The code has run on made-up records only, so the score rises to 4 with the mark "our code, never run on the authors' data".
+The main output of the study (on matched tasks, the agent product Computer runs 26 minutes of machine work a session against 33 seconds for Search, 48 times as long) rests on the company's private records of use, and no code was published. This improvement adds code, written from the paper, for every step from the session records to that comparison: the window, the dual-product users, the "do" tool filter, the 100 most recent Search queries, the similarity of queries, the one-to-one greedy matching above 0.99, the sample of pairs, the timing of sessions with the three-hour cap, and the means and their ratio. The code has run on made-up records only, so the score rises to 3 with the mark "our code, never run on the authors' data".
 
 ## 2. What the authors published
 The paper (arXiv, versions 1 and 2) and a company article and blog post. No code, no data. Searched on 29 December 2026: the arXiv page (version 2 is still the latest), the first author's research page (the study has blog, summary and HBR links, no data or code link), the first author's GitHub repositories (none for this study; the newest, a benchmark named WANDR, is another project), a GitHub search by title (no result) and a DataCite search by title (no candidate). The census reading of 25 December 2026 had already searched the company's GitHub and Hugging Face pages, the authors' other pages and five web searches, with no result. The company's pages, OSF and Harvard Dataverse refused the script.
